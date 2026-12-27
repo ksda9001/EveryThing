@@ -4,6 +4,12 @@
 
 A Copilot-assisted Java filename-search prototype inspired by Everything. It uses JNA to access the Windows NTFS USN Journal, builds an index, and presents a Swing desktop search window.
 
+## What should the first search look like?
+
+After building and launching Swing on Windows, prepare two distinctively named files, for example demo-alpha.txt and demo-beta.txt, **only in an NTFS test environment you are authorized to index**. Wait for the intended volume enumeration to finish, then search for demo. The expected list contains files with the corresponding indexed names.
+
+If no result appears, distinguish ongoing volume enumeration, a non-NTFS volume, unavailable USN Journal, and missing volume permission. Do not broaden permissions or access volumes you do not own. The prototype indexes filenames/paths rather than document contents. This walkthrough was not executed on Windows.
+
 ## Features
 
 - Enumerates NTFS volumes and file records to build a filename and directory index.
